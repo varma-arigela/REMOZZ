@@ -1,0 +1,234 @@
+<!DOCTYPE html><html>
+<head>
+    <title>REMOZZ Clothing Store</title><style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        background-color: white;
+    }
+
+    header {
+        background-color: black;
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 {
+        color: white;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 10px;
+    }
+
+    nav a:hover {
+        color: orange;
+    }
+
+    .home {
+        background-color: lightgray;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .home h2 {
+        font-size: 30px;
+    }
+
+    .home button {
+        padding: 10px 20px;
+        background-color: black;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .products {
+        text-align: center;
+        padding: 30px;
+    }
+
+    .product-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .card {
+        background-color:red;
+        width: 200px;
+        padding: 15px;
+        border: 1px solid gray;
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+    }
+
+    .card button {
+        background-color: black;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .about {
+        background-color: lightgray;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .contact {
+        text-align: center;
+        padding: 30px;
+    }
+
+    footer {
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    @media(max-width: 600px) {
+        header {
+            flex-direction: column;
+        }
+
+        nav {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+</head><body><header>
+    <h1>REMOZZ</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button onclick="showCart()">Cart (<span id="count">0</span>)</button>
+</header>
+
+<section class="home" id="home">
+    <h2>Welcome to REMOZZ</h2>
+    <h3>Wear Your Passion</h3>
+    <p>Special Clothing Collection for Virat Kohli Fans</p>
+    <a href="#products">
+        <button>Shop Now</button>
+    </a>
+</section>
+
+<section class="products" id="products">
+
+    <h2>Our Products</h2>
+
+    <div class="product-container">
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=Kohli+T-Shirt" alt="Kohli T-Shirt">
+            <h3>King Kohli T-Shirt</h3>
+            <p>Price: ₹599</p>
+            <button onclick="addCart('King Kohli T-Shirt',599)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=RCB+Jersey" alt="RCB Jersey">
+            <h3>RCB Jersey</h3>
+            <p>Price: ₹799</p>
+            <button onclick="addCart('RCB Jersey',799)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=Hoodie" alt="Hoodie">
+            <h3>King Kohli Hoodie</h3>
+            <p>Price: ₹999</p>
+            <button onclick="addCart('King Kohli Hoodie',999)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=Cap" alt="Cap">
+            <h3>RCB Cap</h3>
+            <p>Price: ₹399</p>
+            <button onclick="addCart('RCB Cap',399)">Add to Cart</button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2>About Us</h2>
+
+    <p>
+        REMOZZ is a clothing brand for cricket lovers.
+        We provide customized T-shirts, jerseys and
+        other accessories inspired by Virat Kohli.
+    </p>
+
+    <h3>Wear Your Passion!</h3>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@remozz.com</p>
+    <p>Instagram: @remozz</p>
+</section>
+
+<footer>
+    <p>Copyright © 2026 REMOZZ</p>
+</footer>
+
+<script>
+    let cart = [];
+
+    function addCart(name, price) {
+
+        cart.push({
+            name: name,
+            price: price
+        });
+
+        document.getElementById("count").innerHTML = cart.length;
+
+        alert(name + " added to cart");
+    }
+
+    function showCart() {
+
+        if (cart.length == 0) {
+            alert("Your cart is empty");
+            return;
+        }
+
+        let total = 0;
+        let message = "Your Cart:\n";
+
+        cart.forEach(function(item) {
+
+            message += item.name + " - ₹" + item.price + "\n";
+
+            total = total + item.price;
+
+        });
+
+        message += "\nTotal: ₹" + total;
+
+        alert(message);
+    }
+</script>
+
+</body>
+</html>
