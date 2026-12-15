@@ -1,0 +1,260 @@
+<!DOCTYPE html><html>
+<head>
+    <title>REMOZZ Clothing Store</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', Arial;
+        margin: 0;
+        background-color: white;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 10px;
+    }
+
+    nav a:hover {
+        color: orange;
+    }
+
+    .products {
+        text-align: center;
+        padding: 30px;
+    }
+
+    .product-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .card {
+        background-color: #f2f2f2;
+        width: 200px;
+        padding: 15px;
+        border: 1px solid gray;
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+    }
+
+    .card button {
+        background-color: black;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .media {
+        background-color: #eeeeee;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .about {
+        background-color: lightgray;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .contact {
+        text-align: center;
+        padding: 30px;
+    }
+
+    footer {
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    @media(max-width: 600px) {
+        header {
+            flex-direction: column;
+        }
+
+        .product-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .media iframe,
+        .media video {
+            max-width: 100%;
+        }
+    }
+</style>
+
+</head><body><header style="background-color:black; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center;">
+
+    <h1 style="color:white;">REMOZZ</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#media">Media</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<section id="home" style="background-color:lightgray; text-align:center; padding:60px;">
+
+    <h2 style="color:darkred;">WELCOME TO REMOZZ</h2>
+
+    <h3>Wear Your Passion</h3>
+
+    <p>Special Collection for Virat Kohli Fans</p>
+
+    <button onclick="alert('Welcome to REMOZZ!')">Welcome</button>
+
+    <a href="#products">
+        <button>Shop Now</button>
+    </a>
+
+</section>
+
+<section class="products" id="products">
+
+    <h2 style="color:darkred;">OUR PRODUCTS</h2>
+
+    <div class="product-container">
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=Kohli+T-Shirt" alt="Kohli T-Shirt">
+            <h3>King Kohli T-Shirt</h3>
+            <p>Price: ₹599</p>
+            <button onclick="buyProduct('King Kohli T-Shirt')">Buy Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=RCB+Jersey" alt="RCB Jersey">
+            <h3>RCB Jersey</h3>
+            <p>Price: ₹799</p>
+            <button onclick="buyProduct('RCB Jersey')">Buy Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=Hoodie" alt="Hoodie">
+            <h3>King Kohli Hoodie</h3>
+            <p>Price: ₹999</p>
+            <button onclick="buyProduct('King Kohli Hoodie')">Buy Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x150?text=RCB+Cap" alt="RCB Cap">
+            <h3>RCB Cap</h3>
+            <p>Price: ₹399</p>
+            <button onclick="buyProduct('RCB Cap')">Buy Now</button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="media" id="media">
+
+    <h2>MEDIA COLLECTION</h2>
+
+    <h3>Audio</h3>
+
+    <audio id="music" controls loop>
+        <source src="C:\Users\Remo arigela\Downloads/P2.mp3" type="audio/mpeg">
+    </audio>
+
+    
+
+
+    <h3>Cricket Video</h3>
+
+    <iframe
+        width="400"
+        height="250"
+        src="https://www.youtube.com/embed/VIDEO_ID"
+        title="Cricket Video"
+        allowfullscreen>
+    </iframe>
+
+    <h3>Vijayawada Map</h3>
+
+    <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=80.55%2C16.45%2C80.70%2C16.60&layer=mapnik"
+        width="400"
+        height="250"
+        title="Vijayawada Map">
+    </iframe>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>ABOUT US</h2>
+
+    <p>
+        REMOZZ is a clothing brand for cricket lovers.
+        We provide customized T-shirts, jerseys and
+        accessories inspired by Virat Kohli.
+    </p>
+
+    <h3>Wear Your Passion!</h3>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h2>CONTACT US</h2>
+
+    <p><i class="fa-solid fa-envelope"></i> support@remozz.com</p>
+
+    <p><i class="fa-brands fa-instagram"></i> @remozz</p>
+
+    <p><i class="fa-solid fa-phone"></i> Contact for enquiries</p>
+
+</section>
+
+<footer>
+    <p>Copyright © 2026 REMOZZ</p>
+    <p>Independent fan merchandise brand.</p>
+</footer>
+
+<script>
+    console.log("REMOZZ Website Opened");
+
+    function buyProduct(product) {
+
+        let name = prompt("Enter your name:");
+
+        if (name == null || name.trim() == "") {
+            alert("Please enter your name");
+            return;
+        }
+
+        let size = prompt("Enter your size (S, M, L, XL):");
+
+        if (size == null || size.trim() == "") {
+            alert("Please enter your size");
+            return;
+        }
+
+        let result = confirm("Do you want to buy " + product + "?");
+
+        if (result == true) {
+            alert("Thank you " + name + "! You selected " + product + " in size " + size);
+        } else {
+            alert("Order cancelled");
+        }
+    }
+</script>
+
+</body>
+</html>
